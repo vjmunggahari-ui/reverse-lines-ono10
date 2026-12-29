@@ -11,6 +11,9 @@
 // line. A last line with no LF after it is still a line and gains one
 // in the output. An empty file gives an empty output. Consecutive
 // LFs are empty lines and keep their places in the reversal.
+// Empty lines are preserved as lines in their own right: each one
+// contributes exactly its terminating LF at its reversed position,
+// so "a\n\nb\n" reverses to "b\n\na\n" with the blank line intact.
 //
 // Grader contract: started with no argument, read the only file in
 // /input/<id>.in and write /output/<id>.out. With a path argument
