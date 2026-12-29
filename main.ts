@@ -9,11 +9,13 @@
 //
 // A trailing LF ends the last line; it does not start a further empty
 // line. A last line with no LF after it is still a line and gains one
-// in the output. An empty file gives an empty output.
+// in the output. An empty file gives an empty output. Consecutive
+// LFs are empty lines and keep their places in the reversal.
 //
 // Grader contract: started with no argument, read the only file in
 // /input/<id>.in and write /output/<id>.out. With a path argument
 // (the brief's form), read that file and write to standard output.
+// The argument "-" reads standard input instead, same output.
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -48,10 +50,16 @@ function reversedLines(buf) {
 }
 
 const arg = process.argv[2];
-if (arg) {
+if (arg === "-") {
+  process.stdout.write(reversedLines(fs.readFileSync(0)));
+} else if (arg) {
   process.stdout.write(reversedLines(fs.readFileSync(arg)));
 } else {
-  const name = fs.readdirSync("/input").find((n) => n.endsWith(".in"));
+  const name = fs
+    .readdirSync("/input")
+    .filter((n) => n.endsWith(".in"))
+    .sort()[0];
+  if (!name) throw new Error("no /input/<id>.in file to reverse");
   const id = name.slice(0, -3);
   const answer = reversedLines(fs.readFileSync(path.join("/input", name)));
   fs.mkdirSync("/output", { recursive: true });
