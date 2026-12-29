@@ -15,7 +15,8 @@
 // Grader contract: started with no argument, read the only file in
 // /input/<id>.in and write /output/<id>.out. With a path argument
 // (the brief's form), read that file and write to standard output.
-// The argument "-" reads standard input instead, same output.
+// The argument "-" reads standard input to EOF instead, same output;
+// a CRLF ending keeps its CR at the end of its (reversed) line.
 
 const fs = require("node:fs");
 const path = require("node:path");
